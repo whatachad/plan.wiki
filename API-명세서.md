@@ -95,3 +95,26 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
 ```json
 FAIL { "code" : 500, "message" : "Fail" }
 ```
+
+### 운동 시설 추가
+```http
+POST /api/workout/
+```
+
+* Request
+```json
+{
+"location" : {lat: "123.54", lng: "54.24"}
+"title" : "강남 스포애니",
+"description" : "스포애니로 오세요",
+"image" : "https://spoany.img"
+}
+```
+
+* Response
+```json
+SUCCESS { "code" : 200, "message" : "Success" }
+```
+```json
+FAIL { "code" : 500, "message" : "Fail" }
+```
