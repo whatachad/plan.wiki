@@ -58,12 +58,14 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
 {
 "id" : 1,
 "title" : "강남 스포애니",
+"location" : {lat: "123.54", lng: "54.24"}
 "description" : "스포애니로 오세요",
 "image" : "https://spoany.img"
 },
 {
 "id" : 2,
 "title" : "강남 놀이터",
+"location" : {lat: "123.54", lng: "54.24"}
 "description" : "철봉 있어요",
 "image" : "https://spoany.img"
 },
@@ -84,6 +86,7 @@ GET /api/workout/{id}
 SUCCESS { "code" : 200, "message" : "Success" , "data" : 
 {
 "id" : 1,
+"location" : {lat: "123.54", lng: "54.24"}
 "title" : "강남 스포애니",
 "description" : "스포애니로 오세요",
 "image" : "https://spoany.img"
