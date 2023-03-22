@@ -8,12 +8,9 @@ POST api/users
 ```json
 {
 "id" : "abc",
-"password" : " ",
-"student_num" : 12345678,
+"password" : "123123",
+"email" : "example@gmail.com",
 "name" : "홍길동",
-"position" : "회장",
-"sex" : "남",
-"phone_number" : "010-1234-5678"
 }
 ```
 
