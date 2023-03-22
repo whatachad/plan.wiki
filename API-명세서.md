@@ -48,7 +48,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 
 ### 운동시설 리스트
 ```http
-GET /api/workout-list
+GET /api/workout
 ```
 
 * Response
@@ -68,6 +68,26 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
 "image" : "https://spoany.img"
 },
 ]
+}
+```
+```json
+FAIL { "code" : 500, "message" : "Fail" }
+```
+
+### 운동 시설 상세
+```http
+GET /api/workout/{id}
+```
+
+* Response
+```json
+SUCCESS { "code" : 200, "message" : "Success" , "data" : 
+{
+"id" : 1,
+"title" : "강남 스포애니",
+"description" : "스포애니로 오세요",
+"image" : "https://spoany.img"
+}
 }
 ```
 ```json
