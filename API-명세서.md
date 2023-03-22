@@ -118,3 +118,33 @@ SUCCESS { "code" : 200, "message" : "Success" }
 ```json
 FAIL { "code" : 500, "message" : "Fail" }
 ```
+
+### 시설 검색
+```http
+GET /api/search?term=term
+```
+
+* Response
+```json
+SUCCESS { "code" : 200, "message" : "Success" , "data" : 
+[
+{
+"id" : 1,
+"title" : "강남 스포애니",
+"location" : {lat: "123.54", lng: "54.24"}
+"description" : "스포애니로 오세요",
+"image" : "https://spoany.img"
+},
+{
+"id" : 2,
+"title" : "강남 놀이터",
+"location" : {lat: "123.54", lng: "54.24"}
+"description" : "철봉 있어요",
+"image" : "https://spoany.img"
+},
+]
+}
+```
+```json
+FAIL { "code" : 500, "message" : "Fail" }
+```
