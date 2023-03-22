@@ -66,11 +66,10 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
 },
 {
 "id" : 2,
-"title" : "제목2",
-"reply_count" : 0,
-"writer" : "성춘향",
-"reg_date" : "2018-01-01"
-}
+"title" : "강남 놀이터",
+"description" : "철봉 있어요",
+"image" : "https://spoany.img"
+},
 ]
 }
 ```
