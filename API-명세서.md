@@ -70,7 +70,6 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
 "image" : "https://spoany.img"
 },
 ]
-}
 ```
 ```json
 FAIL { "code" : 500, "message" : "Fail" }
