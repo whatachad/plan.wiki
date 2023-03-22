@@ -88,7 +88,6 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
 "description" : "스포애니로 오세요",
 "image" : "https://spoany.img"
 }
-}
 ```
 ```json
 FAIL { "code" : 500, "message" : "Fail" }
