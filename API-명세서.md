@@ -152,7 +152,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 
 #### 3.1.1. 스케쥴 생성
 ```http
-POST /api/users/:userId/schedules
+POST /api/schedules
 ```
 
 * Request
@@ -174,7 +174,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 
 #### 3.1.2. 스케쥴 리스트 조회
 ```http
-GET /api/users/:userId/schedules
+GET /api/schedules
 ```
 
 * Response
@@ -213,7 +213,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 ### 3.2. 가계부
 #### 3.2.1. 가계부 생성
 ```http
-POST /api/users/:userId/schedules/:scheduleId/accounts
+POST /api/schedules/:scheduleId/accounts
 ```
 
 * Request
@@ -241,7 +241,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 #### 3.2.2. 가계부 리스트 조회
 
 ```http
-GET /api/users/:userId/schedules/:scheduleId/accounts
+GET /api/schedules/:scheduleId/accounts
 ```
 
 * Response
@@ -286,7 +286,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 ### 3.3. DayWork
 #### 3.3.1. DayWork 생성
 ```http
-POST /api/users/:userId/schedules/:scheduleId/dayworks/
+POST /api/schedules/:scheduleId/dayworks/
 ```
 
 * Request
@@ -310,7 +310,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 
 #### 3.3.2. DayWork 리스트 조회
 ```http
-GET /api/users/:userId/schedules/:scheduleId/dayworks/
+GET /api/schedules/:scheduleId/dayworks/
 ```
 
 * Response
@@ -345,7 +345,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 ### 3.4. 예산
 #### 3.4.1. 예산 생성
 ```http
-POST /api/users/:userId/budget/
+POST /api/budget/
 ```
 
 * Request
