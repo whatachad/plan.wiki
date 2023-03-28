@@ -182,8 +182,8 @@ GET /api/schedules
 SUCCESS { "code" : 200, "message" : "Success" , "data" : 
   [
     {
-      "scheduleId": 1,
-      "userId": 1,
+      "scheduleId": "1",
+      "userId": "1",
       "totalIncome": 10000,
       "totalSpend": 2000,
       "status": false,
@@ -192,8 +192,8 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
       "day": "23"
     },
     {
-      "scheduleId": 2,
-      "userId": 1,
+      "scheduleId": "2",
+      "userId": "1",
       "totalIncome": 10000,
       "totalSpend": 2000,
       "status": false,
@@ -249,9 +249,9 @@ GET /api/schedules/:scheduleId/accounts
 SUCCESS { "code" : 200, "message" : "Success" , "data" : 
   [
     {
-      "accountId": 1,
-      "scheduleId": 1,
-      "userId": 1,
+      "accountId": "1",
+      "scheduleId": "1",
+      "userId": "1",
       "title": "식료품 구매",
       "category": "식비",
       "cost": 10000,
@@ -262,9 +262,9 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
       "time": "22:20"
     },
     {
-      "accountId": 2,
-      "scheduleId": 1,
-      "userId": 1,
+      "accountId": "2",
+      "scheduleId": "1",
+      "userId": "1",
       "title": "세뱃돈",
       "category": "용돈",
       "cost": 1000,
@@ -318,17 +318,17 @@ GET /api/schedules/:scheduleId/dayworks/
 SUCCESS { "code" : 200, "message" : "Success" , "data" : 
   [
     {
-      "dayWorkId": 1,
-      "scheduleId": 1,
-      "userId": 1,
+      "dayWorkId": "1",
+      "scheduleId": "1",
+      "userId": "1",
       "title": "런닝 3km",
       "status": true,
       "color": "red",
     },
     {
-      "dayWorkId": 2,
-      "scheduleId": 1,
-      "userId": 1,
+      "dayWorkId": "2",
+      "scheduleId": "1",
+      "userId": "1",
       "title": "장보기",
       "status": false,
       "color": "green",
