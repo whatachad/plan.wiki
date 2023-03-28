@@ -186,7 +186,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
       "userId": 1,
       "totalIncome": 10000,
       "totalSpend": 2000,
-      "status": fales,
+      "status": false,
       "year": "2023",
       "month": "03",
       "day": "23"
@@ -196,7 +196,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
       "userId": 1,
       "totalIncome": 10000,
       "totalSpend": 2000,
-      "status": fales,
+      "status": false,
       "year": "2023",
       "month": "03",
       "day": "23"
@@ -253,7 +253,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
       "scheduleId": 1,
       "userId": 1,
       "title": "식료품 구매",
-      "category": "식비"
+      "category": "식비",
       "cost": 10000,
       "type": "spend",
       "year": "2023",
