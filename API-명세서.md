@@ -48,7 +48,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 
 ### 2.1. 주변 운동시설 조회
 ```http
-GET /v1/facilities?page=0&size=10&category=HEALTH&address=서울특별시_강남구_청담동_92-22
+GET /v1/facilities?page=0&size=10&category=HEALTH&latitude=37.484231&longitude=126.929699&&distance=1500
 ```
 
 * Response
