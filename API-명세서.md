@@ -160,7 +160,7 @@ POST /api/schedules
 * Request
 ```jsonc
 {
-  "designatedTime": "2023-12-14"
+  "designatedDate": "2023-12-14"
 }
 ```
 
