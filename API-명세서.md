@@ -155,12 +155,12 @@ FAIL { "code" : 500, "message" : "Fail" }
 POST /api/schedules
 ```
 > 지정한 시간에 신규 스케쥴을 생성합니다. (신규 스케쥴은 예산이 0(number) 입니다.)
-> designatedTime은 클라이언트가 지정한 시간을 의미합니다. 값이 null 일 경우, 서버에서 현재 시간을 대신 삽입합니다.
+> designatedDate, designatedTime은 클라이언트가 지정한 날짜, 시간을 의미합니다. 값이 null 일 경우, 서버에서 현재에 해당하는 시간을 대신 삽입합니다.
 
 * Request
 ```jsonc
 {
-  "designatedTime": "2023-12-14T16:34"
+  "designatedTime": "2023-12-14"
 }
 ```
 
@@ -177,7 +177,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 GET /api/schedules?month=202303
 ```
 
-> 쿼리가 없다면 이번 달을, 쿼리가 있다면 해당하는 달의 모든 리스트를 조회합니다.
+> 쿼리가 없다면 이번 달을, 쿼리가 있다면 designatedDate에 해당하는 달의 모든 리스트를 조회합니다.
 > soft-delete를 적용하여, deletedAt 이 null인 항목만 조회합니다.
 
 * Response
@@ -188,7 +188,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
     "totalIncome": 10000,
     "totalSpend": 2000,
     "status": false,
-    "designatedTime": "2023-12-14T16:34",
+    "designatedDate": "2023-12-14",
     "createdAt": "2023-12-14T16:34",
     "updatedAt": null,
     "deletedAt": null,
@@ -200,7 +200,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "category": "식비",
         "cost": 10000,
         "type": "spend",
-        "designatedTime": "2023-12-14T16:34",
+        "designatedTime": "T16:34",
         "createdAt": "2023-12-14T16:34",
         "updatedAt": null,
         "deletedAt": null
@@ -211,7 +211,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "category": "용돈",
         "cost": 1000,
         "type": "income",
-        "designatedTime": "2023-12-14T16:34",
+        "designatedTime": "T16:34",
         "createdAt": "2023-12-14T16:34",
         "updatedAt": null,
         "deletedAt": null
@@ -223,7 +223,6 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "title": "런닝 3km",
         "status": true,
         "color": "red",
-        "designatedTime": "2023-12-14T16:34",
         "createdAt": "2023-12-14T16:34",
         "updatedAt": null,
         "deletedAt": null
@@ -233,7 +232,6 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "title": "쇼핑하기",
         "status": false,
         "color": "green",
-        "designatedTime": "2023-12-14T16:34",
         "createdAt": "2023-12-14T16:34",
         "updatedAt": null,
         "deletedAt": null
@@ -243,7 +241,6 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "title": "심부름하기",
         "status": false,
         "color": "yellow",
-        "designatedTime": "2023-12-14T16:34",
         "createdAt": "2023-12-14T16:34",
         "updatedAt": null,
         "deletedAt": null
@@ -265,7 +262,7 @@ UPDATE /api/schedules/:scheduleId
 * Request
 ```jsonc
 {
-  "designatedTime": "2023-12-14T16:34",
+  "designatedDate": "2023-12-14",
   "budget": "10000"
 }
 ```
@@ -334,7 +331,7 @@ UPDATE /api/schedules/:scheduleId/accounts/:accountId
   "category": "식비",
   "cost": 10000,
   "type": "spend",
-  "designatedTime": "2023-12-14T16:34",
+  "designatedTime": "T16:34",
 }
 ```
 
@@ -397,8 +394,7 @@ UPDATE /api/schedules/:scheduleId/dayworks/:dayworkId
 ```jsonc
 {
   "title": "런닝 3km",
-  "color": "red",
-  "designatedTime": "2023-12-14T16:34",
+  "color": "red"
 }
 ```
 
