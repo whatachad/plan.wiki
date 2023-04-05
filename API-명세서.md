@@ -320,7 +320,7 @@ SUCCESS { "code" : 200, "message" : "Success" }
 FAIL { "code" : 500, "message" : "Fail" }
 ```
 
-#### 3.2.2. 가계부 리스트 수정
+#### 3.2.2. 가계부 수정
 
 ```http
 UPDATE /api/schedules/:scheduleId/accounts/:accountId
