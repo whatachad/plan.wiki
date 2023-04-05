@@ -154,70 +154,152 @@ FAIL { "code" : 500, "message" : "Fail" }
 ```http
 POST /api/schedules
 ```
+> 지정한 시간에 신규 스케쥴을 생성합니다. (신규 스케쥴은 예산이 0(number) 입니다.)
+> designatedTime은 클라이언트가 지정한 시간을 의미합니다. 값이 null 일 경우, 서버에서 현재 시간을 대신 삽입합니다.
 
 * Request
-```json
+```jsonc
 {
-  "year": "2023",
-  "month": "03",
-  "day": "23"
+  "designatedTime": "2023-12-14T16:34"
 }
 ```
 
 * Response
-```json
+```jsonc
 SUCCESS { "code" : 200, "message" : "Success" }
 ```
-```json
+```jsonc
 FAIL { "code" : 500, "message" : "Fail" }
 ```
 
 #### 3.1.2. 스케쥴 리스트 조회
 ```http
-GET /api/schedules
+GET /api/schedules?month=202303
 ```
 
+> 쿼리가 없다면 이번 달을, 쿼리가 있다면 해당하는 달의 모든 리스트를 조회합니다.
+
 * Response
-```json
+```jsonc
 SUCCESS { "code" : 200, "message" : "Success" , "data" : 
-  [
-    {
-      "scheduleId": "1",
-      "userId": "1",
-      "totalIncome": 10000,
-      "totalSpend": 2000,
-      "status": false,
-      "year": "2023",
-      "month": "03",
-      "day": "23"
-    },
-    {
-      "scheduleId": "2",
-      "userId": "1",
-      "totalIncome": 10000,
-      "totalSpend": 2000,
-      "status": false,
-      "year": "2023",
-      "month": "03",
-      "day": "23"
-    },
-  ]
+  {
+    "scheduleId": 1,
+    "totalIncome": 10000,
+    "totalSpend": 2000,
+    "status": false,
+    "designatedTime": "2023-12-14T16:34",
+    "createdAt": "2023-12-14T16:34",
+    "updatedAt": null,
+    "deletedAt": null,
+    "budget": "10000",
+    "accountData": [
+      {
+        "accountId": 1,
+        "title": "식료품 구매",
+        "category": "식비",
+        "cost": 10000,
+        "type": "spend",
+        "designatedTime": "2023-12-14T16:34",
+        "createdAt": "2023-12-14T16:34",
+        "updatedAt": null,
+        "deletedAt": null
+      },
+      {
+        "accountId": 2,
+        "title": "세뱃돈",
+        "category": "용돈",
+        "cost": 1000,
+        "type": "income",
+        "designatedTime": "2023-12-14T16:34",
+        "createdAt": "2023-12-14T16:34",
+        "updatedAt": null,
+        "deletedAt": null
+      },
+    ],
+    "dayworkData": [
+      {
+        "dayworkId": 1,
+        "title": "런닝 3km",
+        "status": true,
+        "color": "red",
+        "designatedTime": "2023-12-14T16:34",
+        "createdAt": "2023-12-14T16:34",
+        "updatedAt": null,
+        "deletedAt": null
+      },
+      {
+        "dayworkId": 2,
+        "title": "쇼핑하기",
+        "status": false,
+        "color": "green",
+        "designatedTime": "2023-12-14T16:34",
+        "createdAt": "2023-12-14T16:34",
+        "updatedAt": null,
+        "deletedAt": null
+      },
+      {
+        "dayworkId": 3,
+        "title": "심부름하기",
+        "status": false,
+        "color": "yellow",
+        "designatedTime": "2023-12-14T16:34",
+        "createdAt": "2023-12-14T16:34",
+        "updatedAt": null,
+        "deletedAt": null
+      }
+    ]
+  }
 }
 ```
-```json
+
+```jsonc
 FAIL { "code" : 500, "message" : "Fail" }
 ```
 #### 3.1.3. 스케쥴 수정
+```http
+UPDATE /api/schedules/:scheduleId
+```
+> scheduleId에 해당하는 스케쥴의 날짜 혹은 예산을 변경합니다.
+
+* Request
+```jsonc
+{
+  "designatedTime": "2023-12-14T16:34",
+  "budget": "10000"
+}
+```
+
+* Response
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success" }
+```
+```jsonc
+FAIL { "code" : 500, "message" : "Fail" }
+```
+
 #### 3.1.4. 스케쥴 삭제
+```http
+DELETE /api/schedules/:scheduleId
+```
+> scheduleId에 해당하는 스케쥴을 삭제합니다.
+
+* Response
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success" }
+```
+```jsonc
+FAIL { "code" : 500, "message" : "Fail" }
+```
 
 ### 3.2. 가계부
 #### 3.2.1. 가계부 생성
 ```http
 POST /api/schedules/:scheduleId/accounts
 ```
+> scheduleId에 해당하는 스케쥴 내에, 신규 가계부를 작성합니다.
 
 * Request
-```json
+```jsonc
 {
   "title": "식료품 구매",
   "cost": 10000,
@@ -226,71 +308,67 @@ POST /api/schedules/:scheduleId/accounts
 }
 ```
 
-* Response
-```json
-SUCCESS { "code" : 200, "message" : "Success" }
-```
-```json
-FAIL { "code" : 500, "message" : "Fail" }
-```
-
 > 지출 카테고리 : 식비, 교육, 경조/선물, 고정지출, 술/유흥, 교통, 금융, 문화/여가, 카페/간식, 의복/미용, 주거/통신, 생활, 업무, 여행/숙박, 곗돈, 의료/건강, 쇼핑, 교육/학습, 기타
 
 > 수입 카테고리 : 사업수입, 금융수입, 기타수입, 용돈
 
-#### 3.2.2. 가계부 리스트 조회
+* Response
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success" }
+```
+```jsonc
+FAIL { "code" : 500, "message" : "Fail" }
+```
+
+#### 3.2.2. 가계부 리스트 수정
 
 ```http
-GET /api/schedules/:scheduleId/accounts
+UPDATE /api/schedules/:scheduleId/accounts/:accountId
+```
+> scheduleId에 해당하는 스케쥴 내에서, accountId에 해당하는 가계부 항목을 수정합니다.
+
+```jsonc
+{
+  "title": "식료품 구매",
+  "category": "식비",
+  "cost": 10000,
+  "type": "spend",
+  "designatedTime": "2023-12-14T16:34",
+}
 ```
 
 * Response
-```json
-SUCCESS { "code" : 200, "message" : "Success" , "data" : 
-  [
-    {
-      "accountId": "1",
-      "scheduleId": "1",
-      "userId": "1",
-      "title": "식료품 구매",
-      "category": "식비",
-      "cost": 10000,
-      "type": "spend",
-      "year": "2023",
-      "month": "03",
-      "day": "23",
-      "time": "22:20"
-    },
-    {
-      "accountId": "2",
-      "scheduleId": "1",
-      "userId": "1",
-      "title": "세뱃돈",
-      "category": "용돈",
-      "cost": 1000,
-      "type": "income",
-      "year": "2023",
-      "month": "03",
-      "day": "23",
-      "time": "06:21"
-    },
-  ]
-}
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success"}
 ```
-```json
+```jsonc
 FAIL { "code" : 500, "message" : "Fail" }
 ```
-#### 3.2.3. 가계부 수정
-#### 3.2.4. 가계부 삭제
 
-### 3.3. DayWork
-#### 3.3.1. DayWork 생성
+#### 3.2.3. 가계부 삭제
+```http
+DELETE /api/schedules/:scheduleId/accounts/:accountId
+```
+> scheduleId에 해당하는 스케쥴 내에서, accountId에 해당하는 가계부 항목을 삭제합니다.
+
+* Response
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success"}
+```
+```jsonc
+FAIL { "code" : 500, "message" : "Fail" }
+```
+
+### 3.3. Daywork
+#### 3.3.1. Daywork 생성
 ```http
 POST /api/schedules/:scheduleId/dayworks/
 ```
+> scheduleId에 해당하는 스케쥴 내에, 신규 할 일 항목을 작성합니다.
+
 
 * Request
-```json
+```jsonc
 {
   "title": "런닝 3km",
   "color": "red",
@@ -298,70 +376,49 @@ POST /api/schedules/:scheduleId/dayworks/
 ```
 
 * Response
-```json
+```jsonc
 SUCCESS { "code" : 200, "message" : "Success" }
 ```
-```json
+```jsonc
 FAIL { "code" : 500, "message" : "Fail" }
 ```
-> 컬러 : 사용자가 자유롭게 할 일을 색상으로 마킹하는 카테고리, 우선은 중요도에 따라 디폴트,빨,노,초만 기입하였습니다. (다양한 색상을 넣을 수있게 만들지는 의견 필요.)
+> 컬러 : 사용자가 자유롭게 할 일을 색상으로 마킹하는 카테고리, 우선은 중요도에 따라 빨,노,초만 기입하였습니다. (다양한 색상을 넣을 수있게 만들지는 의견 필요.)
 
-> 컬러종류 : "defalut", "red", "yellow", "green"
+> 컬러종류 : "red" | "yellow" | "green"
 
-#### 3.3.2. DayWork 리스트 조회
+#### 3.3.2. DayWork 수정
+
 ```http
-GET /api/schedules/:scheduleId/dayworks/
+UPDATE /api/schedules/:scheduleId/dayworks/:dayworkId
 ```
+> scheduleId에 해당하는 스케쥴 내에서, dayworkId에 해당하는 할 일 항목을 수정합니다.
 
-* Response
-```json
-SUCCESS { "code" : 200, "message" : "Success" , "data" : 
-  [
-    {
-      "dayWorkId": "1",
-      "scheduleId": "1",
-      "userId": "1",
-      "title": "런닝 3km",
-      "status": true,
-      "color": "red",
-    },
-    {
-      "dayWorkId": "2",
-      "scheduleId": "1",
-      "userId": "1",
-      "title": "장보기",
-      "status": false,
-      "color": "green",
-    },
-  ]
-}
-```
-```json
-FAIL { "code" : 500, "message" : "Fail" }
-```
-#### 3.3.3. DayWork 수정
-#### 3.3.4. DayWork 삭제
-
-### 3.4. 예산
-#### 3.4.1. 예산 생성
-```http
-POST /api/budget/
-```
-
-* Request
-```json
+```jsonc
 {
-  "budget": 10000,
+  "title": "런닝 3km",
+  "color": "red",
+  "designatedTime": "2023-12-14T16:34",
 }
 ```
 
 * Response
-```json
-SUCCESS { "code" : 200, "message" : "Success" }
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success"}
 ```
-```json
+```jsonc
 FAIL { "code" : 500, "message" : "Fail" }
 ```
-#### 3.4.2. 예산 조회
-#### 3.4.3. 예산 수정
-#### 3.4.4. 예산 삭제
+
+#### 3.3.3. DayWork 삭제
+```http
+DELETE /api/schedules/:scheduleId/dayworks/:dayworkId
+```
+> scheduleId에 해당하는 스케쥴 내에서, dayworkId에 해당하는 가계부 항목을 삭제합니다.
+
+* Response
+```jsonc
+SUCCESS { "code" : 200, "message" : "Success"}
+```
+```jsonc
+FAIL { "code" : 500, "message" : "Fail" }
+```
