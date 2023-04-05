@@ -178,6 +178,7 @@ GET /api/schedules?month=202303
 ```
 
 > 쿼리가 없다면 이번 달을, 쿼리가 있다면 해당하는 달의 모든 리스트를 조회합니다.
+> soft-delete를 적용하여, deletedAt 이 null인 항목만 조회합니다.
 
 * Response
 ```jsonc
