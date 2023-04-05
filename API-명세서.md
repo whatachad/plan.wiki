@@ -172,7 +172,7 @@ SUCCESS { "code" : 200, "message" : "Success" }
 FAIL { "code" : 500, "message" : "Fail" }
 ```
 
-#### 3.1.2. 스케쥴 리스트 조회
+#### 3.1.2. 스케쥴 조회
 ```http
 GET /api/schedules?month=202303
 ```
