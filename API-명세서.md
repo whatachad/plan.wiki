@@ -155,7 +155,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 GET /api/schedules?month=202303
 ```
 
-> 쿼리가 없다면 이번 달을, 쿼리가 있다면 designatedDate에 해당하는 달의 모든 리스트를 조회합니다.
+> 쿼리가 없다면 이번 달을, 쿼리가 있다면 date에 해당하는 달의 모든 리스트를 조회합니다.
 
 * Response
 ```jsonc
@@ -165,7 +165,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
     "totalIncome": 10000,
     "totalSpend": 2000,
     "status": false,
-    "designatedDate": "2023-12-14",
+    "date": "2023-12-14",
     "budget": "10000",
     "accountData": [
       {
@@ -174,7 +174,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "category": "식비",
         "cost": 10000,
         "type": "spend",
-        "designatedTime": "T16:34",
+        "time": "T16:34",
       },
       {
         "accountId": 2,
@@ -182,7 +182,7 @@ SUCCESS { "code" : 200, "message" : "Success" , "data" :
         "category": "용돈",
         "cost": 1000,
         "type": "income",
-        "designatedTime": "T16:34",
+        "time": "T16:34",
       },
     ],
     "dayworkData": [
