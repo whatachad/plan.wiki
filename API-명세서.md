@@ -255,7 +255,7 @@ UPDATE /api/schedules/:date/accounts/:accountId
   "category": "식비",
   "cost": 10000,
   "type": "spend",
-  "designatedTime": "T16:34",
+  "time": "T16:34",
 }
 ```
 
